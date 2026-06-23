@@ -1,0 +1,2024 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ms Lê Hằng English - Ôn Tập Tiếng Anh Siêu Cấp 3 (Unit 2: Healthy Living)</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Quicksand:wght@500;700;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        :root {
+            --primary: #8854C0;
+            --secondary: #FDCB6E;
+            --accent: #00C9A7;
+            --correct: #00D26A;
+            --wrong: #FF4757;
+            --neutral-bg: #FFFFFF;
+            --text-dark: #2D3436;
+            --card-border: #E4F1FE;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', 'Nunito', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #FF7675, #74B9FF, #A29BFE, #ffeaa7, #55E6C1);
+            background-size: 400% 400%;
+            animation: gradientMove 12s ease infinite;
+            position: relative;
+            padding: 20px 10px 100px 10px;
+            color: var(--text-dark);
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Floating SVG Pattern Overlay - Fun Elements */
+        .bg-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.18;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff' fill-opacity='0.85'%3E%3Cpath d='M15 15h5v5h-5zm0 10h5v5h-5zm60 10h5v5h-5zm0 10h5v5h-5zM45 45c3 0 5-2 5-5s-2-5-5-5-5 2-5 5 2 5 5 5zm0 40c3 0 5-2 5-5s-2-5-5-5-5 2-5 5 2 5 5 5z'/%3E%3Cpath d='M80 85c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2zM20 95c-1.1 0-2 .9-2 2s.9 2 2 2 2-.9 2-2-.9-2-2-2z'/%3E%3Cpath d='M95 30c0-2.8-2.2-5-5-5s-5 2.2-5 5 2.2 5 5 5 5-2.2 5-5zM30 65c0-2.8-2.2-5-5-5s-5 2.2-5 5 2.2 5 5 5 5-2.2 5-5z'/%3E%3C/g%3E%3C/svg%3E");
+            animation: floatPattern 45s linear infinite;
+        }
+
+        @keyframes floatPattern {
+            from { background-position: 0 0; }
+            to { background-position: 800px 1600px; }
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* 3D shadow style buttons */
+        .gamified-btn {
+            border-bottom: 5px solid #CBD5E1;
+            transition: all 0.1s ease;
+        }
+
+        .gamified-btn:hover:not(.disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.12);
+        }
+
+        .gamified-btn:active:not(.disabled) {
+            transform: translateY(2px);
+            border-bottom-width: 2px;
+        }
+
+        /* Correct/Wrong Visual Highlights */
+        .option-btn.correct {
+            background-color: #D4EDDA !important;
+            border-color: var(--correct) !important;
+            border-bottom: 5px solid #219653 !important;
+            color: #155724 !important;
+        }
+
+        .option-btn.wrong {
+            background-color: #FCE8E6 !important;
+            border-color: var(--wrong) !important;
+            border-bottom: 5px solid #EB5757 !important;
+            color: #A83232 !important;
+        }
+
+        .option-btn.disabled {
+            cursor: default;
+            opacity: 0.9;
+        }
+
+        /* Shake animation for errors */
+        .shake {
+            animation: shakeWidget 0.45s ease;
+        }
+
+        @keyframes shakeWidget {
+            0%, 100% { transform: translateX(0); }
+            20%, 60% { transform: translateX(-8px); }
+            40%, 80% { transform: translateX(8px); }
+        }
+
+        /* Active state for navigation tabs */
+        .tab-btn.active {
+            background: var(--primary);
+            color: white !important;
+            border-color: #713BB0;
+            border-bottom: 5px solid #5F27CD;
+            box-shadow: 0 6px 15px rgba(136, 84, 192, 0.45);
+        }
+
+        #confetti-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 9999;
+            pointer-events: none;
+        }
+
+        /* Simulated boxes visuals */
+        .signboard-box {
+            background: #FFF9E6;
+            border: 4px dashed #FDCB6E;
+            box-shadow: 0 8px 0px #F5B041;
+        }
+
+        /* Matching connections */
+        .matching-item {
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .matching-item.selected {
+            background-color: #E0F2FE;
+            border-color: #0288D1;
+            box-shadow: 0 0 10px rgba(2, 136, 209, 0.3);
+        }
+        .matching-item.matched {
+            background-color: #D4EDDA;
+            border-color: #00D26A;
+            opacity: 0.8;
+            pointer-events: none;
+        }
+
+        /* Word labeler */
+        .word-node {
+            display: inline-block;
+            padding: 4px 8px;
+            margin: 2px;
+            border-radius: 8px;
+            border: 2px solid #E2E8F0;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+        .word-node.subject {
+            background-color: #FEF3C7;
+            border-color: #D97706;
+            color: #92400E;
+        }
+        .word-node.verb {
+            background-color: #E0F2FE;
+            border-color: #0288D1;
+            color: #075985;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-pattern"></div>
+    <canvas id="confetti-canvas"></canvas>
+
+    <div class="container py-4">
+        <!-- Brand Header aligned with user specifications -->
+        <header class="text-center mb-5 text-white drop-shadow-md">
+            <div class="inline-flex items-center gap-2 bg-black/30 px-4 py-1.5 rounded-full text-xs sm:text-sm font-bold border border-white/20 mb-3">
+                <i class="fa-solid fa-graduation-cap"></i> Giáo viên tạo: Ms Lê Hằng English
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-black tracking-wide flex items-center justify-center gap-2">
+                ✨ Ôn Tập Tiếng Anh Siêu Cấp (Ex 3 - 13) ✨
+            </h1>
+        </header>
+
+        <!-- Warning Info Banner block -->
+        <div class="bg-[#FFEAA7] border-4 border-[#FDCB6E] rounded-3xl p-5 mb-6 shadow-lg transform -rotate-[0.5deg]">
+            <h3 class="text-[#D63031] text-lg font-black flex items-center justify-center gap-2 mb-2 text-center">
+                ⚠️ LỜI NHẮC CỰC KỲ QUAN TRỌNG ⚠️
+            </h3>
+            <p class="text-sm sm:text-base text-[#2D3436] font-bold text-center leading-relaxed">
+                Chỉ có đọc kỹ giải thích ngay sau mỗi câu, sau đó ghi lại từ vựng/cấu trúc mới vào vở để học thì mới thực sự giỏi lên.<br>
+                Làm cho xong mà không đọc giải thích hay đọc qua loa không ghi chép thì chỉ tốn thời gian vô ích!<br>
+                <span class="text-[#8854C0] font-black">* Kéo tới đâu, làm tới đó! *</span>
+            </p>
+        </div>
+
+        <!-- Dynamic Exercise Navigation Tabs -->
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2 mb-6" id="tabs-container"></div>
+
+        <!-- Quiz Container block -->
+        <div id="active-quiz-container"></div>
+    </div>
+
+    <!-- Floating Sticky Bottom Scoreboard and Submission Bar -->
+    <div class="fixed bottom-0 left-0 right-0 bg-white shadow-[0_-8px_30px_rgba(0,0,0,0.15)] py-4 px-6 flex justify-between items-center z-50 border-t-4 border-[#8854C0]">
+        <div class="flex items-center gap-2 text-lg sm:text-xl font-black text-[#8854C0]" id="footer-score-display">
+            ⭐ Điểm của con: 0
+        </div>
+        <button class="bg-[#00D26A] text-white border-b-4 border-[#219653] hover:translate-y-[-2px] active:translate-y-[2px] active:border-b-2 hover:shadow-[0_6px_18px_rgba(0,210,106,0.4)] px-6 sm:px-10 py-3 rounded-full text-base sm:text-lg font-black transition-all flex items-center gap-2" onclick="gradeExam()">
+            NỘP BÀI <i class="fa-solid fa-paper-plane animate-bounce"></i>
+        </button>
+    </div>
+
+    <!-- Score Overlay popup dialogues -->
+    <div id="gradeModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm hidden justify-center items-center z-[10000] p-4">
+        <div class="bg-white rounded-[35px] p-6 sm:p-8 max-w-lg w-full text-center shadow-2xl border-6 border-[#8854C0] transform scale-90 transition-transform duration-300" id="modal-card">
+            <div class="text-2xl font-black text-[#8854C0] mb-3">🌟 KẾT QUẢ BÀI LÀM CỦA CON 🌟</div>
+            <div class="text-5xl font-black text-[#00D26A] my-4 drop-shadow-md" id="scoreDisplay">0 / 0</div>
+            <div class="text-sm sm:text-base leading-relaxed text-[#4A5568] font-bold mb-6 bg-slate-50 p-4 rounded-2xl border border-slate-100" id="feedbackDisplay">Loading...</div>
+            <button class="bg-[#8854C0] text-white border-b-4 border-[#5F27CD] px-8 py-3.5 font-black text-base rounded-2xl hover:scale-105 active:scale-95 transition-all w-full" onclick="closeGradeModal()">
+                LÀM LẠI & HỌC TIẾP 📚
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Web Audio API Synthesizer (No external links)
+        const playSfx = (type) => {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                if (type === 'correct') {
+                    const osc1 = ctx.createOscillator();
+                    const osc2 = ctx.createOscillator();
+                    const gainNode = ctx.createGain();
+
+                    osc1.type = 'triangle';
+                    osc1.frequency.setValueAtTime(523.25, ctx.currentTime); // C5
+                    osc1.frequency.exponentialRampToValueAtTime(1046.50, ctx.currentTime + 0.15); // C6
+
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(659.25, ctx.currentTime + 0.05); // E5
+                    osc2.frequency.exponentialRampToValueAtTime(1318.51, ctx.currentTime + 0.2); // E6
+
+                    gainNode.gain.setValueAtTime(0, ctx.currentTime);
+                    gainNode.gain.linearRampToValueAtTime(0.25, ctx.currentTime + 0.05);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 0.35);
+
+                    osc1.connect(gainNode);
+                    osc2.connect(gainNode);
+                    gainNode.connect(ctx.destination);
+
+                    osc1.start();
+                    osc2.start();
+                    osc1.stop(ctx.currentTime + 0.35);
+                    osc2.stop(ctx.currentTime + 0.35);
+                } else if (type === 'wrong') {
+                    const frequencies = [220, 185, 147];
+                    const duration = 0.15;
+
+                    frequencies.forEach((freq, idx) => {
+                        const osc = ctx.createOscillator();
+                        const gain = ctx.createGain();
+                        
+                        osc.type = 'sawtooth';
+                        osc.frequency.setValueAtTime(freq, ctx.currentTime + (idx * duration));
+                        
+                        gain.gain.setValueAtTime(0, ctx.currentTime + (idx * duration));
+                        gain.gain.linearRampToValueAtTime(0.12, ctx.currentTime + (idx * duration) + 0.02);
+                        gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + (idx * duration) + duration - 0.02);
+
+                        osc.connect(gain);
+                        gain.connect(ctx.destination);
+                        
+                        osc.start(ctx.currentTime + (idx * duration));
+                        osc.stop(ctx.currentTime + (idx * duration) + duration);
+                    });
+                }
+            } catch(e) {
+                console.warn("Audio Context blocked: ", e);
+            }
+        };
+
+        // Confetti Engine
+        const activeConfetti = [];
+        const canvas = document.getElementById("confetti-canvas");
+        const ctxCanvas = canvas.getContext("2d");
+
+        function resizeConfettiCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener("resize", resizeConfettiCanvas);
+        resizeConfettiCanvas();
+
+        function createConfettiExplosion() {
+            for (let i = 0; i < 50; i++) {
+                activeConfetti.push({
+                    x: Math.random() * canvas.width,
+                    y: canvas.height + 20,
+                    size: Math.random() * 8 + 5,
+                    color: `hsl(${Math.random() * 360}, 95%, 65%)`,
+                    speedX: Math.random() * 8 - 4,
+                    speedY: -(Math.random() * 12 + 10),
+                    gravity: 0.25,
+                    rotation: Math.random() * 360,
+                    rotSpeed: Math.random() * 10 - 5
+                });
+            }
+        }
+
+        function updateConfetti() {
+            ctxCanvas.clearRect(0, 0, canvas.width, canvas.height);
+            for (let i = activeConfetti.length - 1; i >= 0; i--) {
+                const p = activeConfetti[i];
+                p.x += p.speedX;
+                p.y += p.speedY;
+                p.speedY += p.gravity;
+                p.rotation += p.rotSpeed;
+
+                ctxCanvas.save();
+                ctxCanvas.translate(p.x, p.y);
+                ctxCanvas.rotate(p.rotation * Math.PI / 180);
+                ctxCanvas.fillStyle = p.color;
+                ctxCanvas.fillRect(-p.size/2, -p.size/2, p.size, p.size);
+                ctxCanvas.restore();
+
+                if (p.y > canvas.height + 50) {
+                    activeConfetti.splice(i, 1);
+                }
+            }
+            requestAnimationFrame(updateConfetti);
+        }
+        requestAnimationFrame(updateConfetti);
+    </script>
+
+    <script>
+        const exercisesMeta = [
+            { id: "ex3", label: "Phần 1: Ex 3", title: "Exercise 3: Choose the odd one out in each group." },
+            { id: "ex4_part1", label: "Phần 2: Ex 4 (1-15)", title: "Exercise 4: Multiple choice (Câu 1 - 15)" },
+            { id: "ex4_part2", label: "Phần 3: Ex 4 (16-30)", title: "Exercise 4: Multiple choice (Câu 16 - 30)" },
+            { id: "ex4_part3", label: "Phần 4: Ex 4 (31-45)", title: "Exercise 4: Multiple choice (Câu 31 - 45)" },
+            { id: "ex5", label: "Phần 5: Ex 5", title: "Exercise 5: Look at the pictures. Choose the most suitable words." },
+            { id: "ex6_7", label: "Phần 6: Ex 6 & 7", title: "Exercise 6 & 7: Vocabulary - Synonyms & Antonyms" },
+            { id: "ex8_9", label: "Phần 7: Ex 8 & 9", title: "Exercise 8 & 9: Vocabulary fill and Grammar parser" },
+            { id: "ex10", label: "Phần 8: Ex 10", title: "Exercise 10: Identify Objects (O) or Adverbs (Adv)." },
+            { id: "ex11", label: "Phần 9: Ex 11", title: "Exercise 11: Match the questions with the correct answers." },
+            { id: "ex12_13", label: "Phần 10: Ex 12 & 13", title: "Exercise 12 & 13: Sentence synthesis & Word form" }
+        ];
+
+        const database = {
+            ex3: [
+                {
+                    id: "ex3_1",
+                    q: "Choose the odd one out in each group:",
+                    options: ["interesting", "popular", "nice", "lunch"],
+                    ans: "lunch",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Tìm từ khác nhóm với các từ còn lại.</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích 4 đáp án</p>
+                        <ul class="list-disc list-inside pl-3">
+                            <li>A. interesting (adj): thú vị</li>
+                            <li>B. popular (adj): phổ biến, nổi tiếng</li>
+                            <li>C. nice (adj): đẹp, tốt lành</li>
+                            <li>D. lunch (n): bữa trưa</li>
+                        </ul>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 3: Tại sao đáp án chính xác?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"lunch" là một danh từ chỉ bữa ăn trong ngày, trong khi 3 từ còn lại đều là các tính từ biểu thị cảm xúc, tính chất.</p>
+                        <p class="font-bold text-rose-600 mt-2">Bước 4: Tại sao các câu khác sai?</p>
+                        <p class="pl-3 border-l-2 border-rose-200">Các đáp án A, B, C thuộc cùng một từ loại là tính từ nên không thể chọn loại ra ngoài.</p>
+                    `
+                },
+                {
+                    id: "ex3_2",
+                    q: "Choose the odd one out in each group:",
+                    options: ["sunburn", "chapped lips", "red spots", "cycling"],
+                    ans: "cycling",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Tìm từ khác nhóm.</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích các đáp án</p>
+                        <ul class="list-disc list-inside pl-3">
+                            <li>A. sunburn (n): sự cháy nắng</li>
+                            <li>B. chapped lips (n): đôi môi nứt nẻ</li>
+                            <li>C. red spots (n): nốt đỏ mẩn ngứa</li>
+                            <li>D. cycling (n/v-ing): hoạt động đi xe đạp</li>
+                        </ul>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 3: Tại sao đáp án chính xác?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"cycling" là một hoạt động thể dục rèn luyện sức khỏe lành mạnh, trong khi cả 3 từ còn lại đều là các vấn đề sức khỏe/triệu chứng không mong muốn trên cơ thể.</p>
+                        <p class="font-bold text-rose-600 mt-2">Bước 4: Tại sao các câu khác sai?</p>
+                        <p class="pl-3 border-l-2 border-rose-200">A, B, C đều thuộc nhóm từ vựng về bệnh hoặc tổn thương cơ thể ngoài da nên cùng nhóm hệ quả.</p>
+                    `
+                },
+                {
+                    id: "ex3_3",
+                    q: "Choose the odd one out in each group:",
+                    options: ["wash", "sad", "wear", "brush"],
+                    ans: "sad",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Tìm từ khác biệt về từ loại.</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích đáp án</p>
+                        <ul class="list-disc list-inside pl-3">
+                            <li>A. wash (v): rửa, giặt giũ</li>
+                            <li>B. sad (adj): buồn bã</li>
+                            <li>C. wear (v): mặc, đeo</li>
+                            <li>D. brush (v): đánh (răng), chải (tóc)</li>
+                        </ul>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 3: Tại sao chọn sad?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"sad" là một tính từ miêu tả trạng thái cảm xúc tiêu cực, trong khi A, C và D đều là các động từ chỉ hành động thường ngày.</p>
+                        <p class="font-bold text-rose-600 mt-2">Bước 4: Tại sao các câu khác sai?</p>
+                        <p class="pl-3 border-l-2 border-rose-200">A, C và D cùng nhóm từ loại động từ thường chỉ hoạt động tự chăm sóc hay trang phục cá nhân.</p>
+                    `
+                },
+                {
+                    id: "ex3_4",
+                    q: "Choose the odd one out in each group:",
+                    options: ["carrot", "tomato", "lemonade", "potato"],
+                    ans: "lemonade",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Chọn đồ dùng/vật chất khác thể loại.</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích 4 lựa chọn</p>
+                        <ul class="list-disc list-inside pl-3">
+                            <li>A. carrot (n): củ cà rốt</li>
+                            <li>B. tomato (n): quả cà chua</li>
+                            <li>C. lemonade (n): nước chanh giải khát</li>
+                            <li>D. potato (n): củ khoai tây</li>
+                        </ul>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 3: Tại sao là lemonade?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"lemonade" là một loại thức uống thể lỏng, trong khi carrot, tomato và potato đều là các loại rau củ thể rắn dùng để nấu nướng ăn uống.</p>
+                        <p class="font-bold text-rose-600 mt-2">Bước 4: Tại sao các câu khác sai?</p>
+                        <p class="pl-3 border-l-2 border-rose-200">Các đáp án còn lại đều là nông sản thực phẩm hữu cơ thuộc thể rắn.</p>
+                    `
+                },
+                {
+                    id: "ex3_5",
+                    q: "Choose the odd one out in each group:",
+                    options: ["interesting", "swimming", "cycling", "running"],
+                    ans: "interesting",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Tìm từ không thuộc nhóm hoạt động rèn luyện.</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích từ loại</p>
+                        <ul class="list-disc list-inside pl-3">
+                            <li>A. interesting (adj): thú vị</li>
+                            <li>B. swimming (n): môn bơi lội</li>
+                            <li>C. cycling (n): môn chạy xe đạp</li>
+                            <li>D. running (n): môn chạy bộ</li>
+                        </ul>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 3: Tại sao chọn interesting?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"interesting" là tính từ biểu cảm nhận định, trong khi 3 từ còn lại đều là các danh động từ (gerunds) chỉ các môn thể thao vận động cơ thể tích cực.</p>
+                        <p class="font-bold text-rose-600 mt-2">Bước 4: Tại sao các câu khác sai?</p>
+                        <p class="pl-3 border-l-2 border-rose-200">B, C, D đều chỉ hành động cụ thể thuộc nhóm hoạt động rèn luyện thể chất.</p>
+                    `
+                }
+            ],
+            ex4_part1: [
+                {
+                    id: "ex4_1",
+                    q: "If people _________ healthy food, they _________ good health.",
+                    options: ["eat - would have", "ate - will have", "eat - will have", "ate - would have"],
+                    ans: "eat - will have",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bước 1: Dịch nghĩa toàn câu</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Nếu người ta ăn thức ăn bổ dưỡng, họ sẽ có một sức khỏe dồi dào."</p>
+                        <p class="font-bold text-sky-800 mt-2">Bước 2: Phân tích ngữ pháp</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Đây là câu điều kiện loại 1 diễn tả một giả định có thật ở hiện tại/tương lai: <strong>If + S + V(hiện tại đơn), S + will + V(nguyên thể)</strong>.</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Bước 3: Tại sao chọn 'eat - will have'?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"people" là danh từ số nhiều, chia động từ ở hiện tại đơn là "eat". Vế kết quả dùng "will have" đúng theo công thức chuẩn.</p>
+                        <p class="font-bold text-rose-600 mt-2">Bước 4: Tại sao các câu khác sai?</p>
+                        <p class="pl-3 border-l-2 border-rose-200">Các đáp án khác bị lệch thì hoặc lẫn lộn giữa điều kiện loại 1 và loại 2.</p>
+                    `
+                },
+                {
+                    id: "ex4_2",
+                    q: "You should avoid _________ cold water when you _________ a cough.",
+                    options: ["to drink - have", "drinking - have", "to drink - are having", "drinking - are having"],
+                    ans: "drinking - have",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Quy tắc ngữ pháp:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">1. Động từ <strong>avoid + V-ing</strong> (tránh làm việc gì). Vì thế ta chọn "drinking".<br>2. Diễn đạt trạng thái mắc bệnh ở hiện tại: dùng thì Hiện tại đơn của "have" là "have a cough".</p>
+                    `
+                },
+                {
+                    id: "ex4_3",
+                    q: "- I've got ____ for days. It hurts. - Why don't you use lip balm?",
+                    options: ["sunburn", "acne", "chapped skin", "chapped lips"],
+                    ans: "chapped lips",
+                    exp: `
+                        <p class="font-bold text-sky-800">Từ vựng & Ngữ cảnh:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tớ bị ... nhiều ngày nay rồi. Đau lắm" - "Sao bạn không dùng son dưỡng môi (lip balm) đi?".</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Lý do chọn Chapped lips:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"lip balm" chỉ chuyên dùng điều trị tình trạng môi khô, nứt nẻ "chapped lips". Do đó loại trừ các vấn đề da khác.</p>
+                    `
+                },
+                {
+                    id: "ex4_4",
+                    q: "He doesn’t eat meat or fish. He is a ________.",
+                    options: ["actor", "cooker", "vegetarian", "writer"],
+                    ans: "vegetarian",
+                    exp: `
+                        <p class="font-bold text-sky-800">Định nghĩa danh từ:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Người không ăn thịt hay cá là một người ăn chay "vegetarian".</p>
+                        <p class="font-bold text-rose-600 mt-2">Lưu ý phân biệt:</p>
+                        <p class="pl-3 border-l-2 border-rose-200">"cooker" là nồi cơm điện chứ không phải là đầu bếp (chef/cook).</p>
+                    `
+                },
+                {
+                    id: "ex4_5",
+                    q: "________ and fruit have many vitamins.",
+                    options: ["Bread", "Soft drinks", "Cakes", "Vegetables"],
+                    ans: "Vegetables",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Giải nghĩa khoa học:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Rau củ (Vegetables) và trái cây (fruit) là những nguồn cung cấp cực kỳ nhiều vitamin và khoáng chất tự nhiên tuyệt vời cho sức khỏe.</p>
+                    `
+                },
+                {
+                    id: "ex4_6",
+                    q: "The lamp doesn’t give much light. It’s quite ________.",
+                    options: ["dim", "fresh", "bright", "tasty"],
+                    ans: "dim",
+                    exp: `
+                        <p class="font-bold text-sky-800">Từ vựng tương phản:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Cây đèn không tỏa ra nhiều ánh sáng lắm. Nó khá là..."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Tại sao chọn 'dim'?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"dim" có nghĩa là lờ mờ, yếu ớt (mô tả ánh sáng mờ tối).</p>
+                    `
+                },
+                {
+                    id: "ex4_7",
+                    q: "Her hands are red and ________ because of working outside all winter.",
+                    options: ["warm", "chapped", "healthy", "smooth"],
+                    ans: "chapped",
+                    exp: `
+                        <p class="font-bold text-sky-800">Ý nghĩa ngữ cảnh:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Đôi tay của cô ấy đỏ ửng và bị nứt nẻ (chapped) vì làm việc ngoài trời suốt mùa đông lạnh."</p>
+                    `
+                },
+                {
+                    id: "ex4_8",
+                    q: "Having the flu makes me _________.",
+                    options: ["tire", "tiring", "tired", "tiredness"],
+                    ans: "tired",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Cấu trúc 'Make':</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Công thức: <strong>make + S.O + adj</strong> (làm cho ai đó như thế nào). Do đó cần điền tính từ miêu tả cảm giác của con người là "tired" (mệt mỏi).</p>
+                    `
+                },
+                {
+                    id: "ex4_9",
+                    q: "You should _________ to Dr. Smith's advice.",
+                    options: ["get", "listen", "take", "try"],
+                    ans: "listen",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Cụm từ cố định:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cấu trúc: <strong>listen to S.O's advice</strong> (lắng nghe lời khuyên của ai).</p>
+                    `
+                },
+                {
+                    id: "ex4_10",
+                    q: "“My mother and I jog every morning”. The subject is: _______.",
+                    options: ["My mother", "My mother and I", "jog", "every morning"],
+                    ans: "My mother and I",
+                    exp: `
+                        <p class="font-bold text-sky-800">Thành phần trong câu:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Chủ ngữ (Subject) là chủ thể thực hiện hành động đứng trước động từ chính "jog". Do đó "My mother and I" là một chủ ngữ ghép hoàn chỉnh.</p>
+                    `
+                },
+                {
+                    id: "ex4_11",
+                    q: "“Most children love fast food and soft drinks.” The verb is: _______.",
+                    options: ["Most", "love", "fast", "soft"],
+                    ans: "love",
+                    exp: `
+                        <p class="font-bold text-sky-800">Xác định Động từ:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Động từ chính (Verb) chỉ hành động hay cảm xúc trong câu này là "love" (yêu thích).</p>
+                    `
+                },
+                {
+                    id: "ex4_12",
+                    q: "“He doesn't read science books.” The object is: _______.",
+                    options: ["doesn't", "science", "books", "science books"],
+                    ans: "science books",
+                    exp: `
+                        <p class="font-bold text-sky-800">Xác định Tân ngữ:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Tân ngữ (Object) là danh từ chịu tác động trực tiếp bởi động từ "read". He (S) + read (V) + science books (O).</p>
+                    `
+                },
+                {
+                    id: "ex4_13",
+                    q: "“My sister rarely drinks orange juice.” The verb is: _______.",
+                    options: ["My", "rarely", "drinks", "orange"],
+                    ans: "drinks",
+                    exp: `
+                        <p class="font-bold text-sky-800">Xác định Động từ:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Động từ (Verb) chỉ hành động uống nước là "drinks". "rarely" chỉ là phó từ tần suất bổ nghĩa.</p>
+                    `
+                },
+                {
+                    id: "ex4_14",
+                    q: "“They went to Paris two weeks ago.” The adverb is: _______.",
+                    options: ["two", "weeks", "ago", "two weeks ago"],
+                    ans: "two weeks ago",
+                    exp: `
+                        <p class="font-bold text-sky-800">Xác định Trạng từ:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Trạng từ chỉ thời gian (Adverb of time) cho biết hành động diễn ra khi nào: "two weeks ago" (hai tuần trước).</p>
+                    `
+                },
+                {
+                    id: "ex4_15",
+                    q: "Jack spends a lot of money _________ junk food every day.",
+                    options: ["about", "with", "on", "for"],
+                    ans: "on",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Cấu trúc Spend:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Công thức: <strong>spend money/time ON something</strong> (tiêu tiền/thời gian vào việc gì).</p>
+                    `
+                }
+            ],
+            ex4_part2: [
+                {
+                    id: "ex4_16",
+                    q: "My parents _________ running every Sunday.",
+                    options: ["go", "goes", "went", "will go"],
+                    ans: "go",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Sự hòa hợp chủ-vị:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Chủ ngữ số nhiều "My parents" (ba mẹ) đi kèm thói quen lặp đi lặp lại vào ngày chủ nhật nên dùng hiện tại đơn với động từ nguyên mẫu "go".</p>
+                    `
+                },
+                {
+                    id: "ex4_17",
+                    q: "She jogs every day to keep ________.",
+                    options: ["unfit", "fit", "healthy problems", "health"],
+                    ans: "fit",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Collocation:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ: <strong>keep fit</strong> (giữ cơ thể thon gọn, cân đối khỏe mạnh).</p>
+                    `
+                },
+                {
+                    id: "ex4_18",
+                    q: "Eating too much fast food is not good for your ________.",
+                    options: ["healthy", "health", "health problems", "healthy activities"],
+                    ans: "health",
+                    exp: `
+                        <p class="font-bold text-sky-800">Từ loại danh từ:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Sau giới từ "for your..." ta cần một danh từ chỉ sức khỏe là "health". "healthy" là tính từ.</p>
+                    `
+                },
+                {
+                    id: "ex4_19",
+                    q: "You will get ________ if you spend too much time in the sun.",
+                    options: ["suncream", "burnout", "chapped lips", "sunburn"],
+                    ans: "sunburn",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bệnh học ngoài da:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Phơi nắng quá lâu sẽ khiến làn da bị đỏ rát hay cháy nắng: "get sunburn".</p>
+                    `
+                },
+                {
+                    id: "ex4_20",
+                    q: "I like ________ activities such as boating and cycling.",
+                    options: ["indoor", "dim", "outdoor", "active"],
+                    ans: "outdoor",
+                    exp: `
+                        <p class="font-bold text-sky-800">Từ vựng trái nghĩa:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Chèo thuyền (boating) và đạp xe (cycling) là các hoạt động rèn luyện ngoài trời: "outdoor activities".</p>
+                    `
+                },
+                {
+                    id: "ex4_21",
+                    q: "There is rice, fried fish, and some vegetables in my ________.",
+                    options: ["school bag", "lunch box", "diet", "protein"],
+                    ans: "lunch box",
+                    exp: `
+                        <p class="font-bold text-sky-800">Ý nghĩa từ vựng:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Hộp đựng cơm trưa mang đi học/đi làm: "lunch box".</p>
+                    `
+                },
+                {
+                    id: "ex4_22",
+                    q: "Eat less sweetened food, _________ you won't put on weight.",
+                    options: ["but", "because", "and", "or"],
+                    ans: "and",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Cấu trúc mệnh lệnh:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cấu trúc: <strong>Mệnh lệnh + and + kết quả tốt lành</strong>. "Hãy ăn ít đồ ngọt lại, và bạn sẽ không bị tăng cân đâu."</p>
+                    `
+                },
+                {
+                    id: "ex4_23",
+                    q: "I want to _________ fit, so I have healthy food and regular exercise.",
+                    options: ["give", "do", "take", "keep"],
+                    ans: "keep",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Collocation:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ quen thuộc: <strong>keep fit</strong> (giữ dáng vẻ cân đối).</p>
+                    `
+                },
+                {
+                    id: "ex4_24",
+                    q: "Jane forgot to wear a sun hat today and she got a ________.",
+                    options: ["backache", "headache", "stomachache", "earache"],
+                    ans: "headache",
+                    exp: `
+                        <p class="font-bold text-sky-800">Logic triệu chứng:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Quên đội mũ nón che nắng khi đi ngoài trời nắng gay gắt sẽ dễ bị đau đầu, nhức đầu: "headache".</p>
+                    `
+                },
+                {
+                    id: "ex4_25",
+                    q: "Her brother eats a lot of sweetened food, so he's putting on ________.",
+                    options: ["weigh", "weightless", "weight", "weighting"],
+                    ans: "weight",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Cụm từ tăng cân:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ cố định: <strong>put on weight</strong> (tăng cân, béo lên).</p>
+                    `
+                },
+                {
+                    id: "ex4_26",
+                    q: "When you have a ________ you should drink more water and rest.",
+                    options: ["temperature", "heat", "health", "warmth"],
+                    ans: "temperature",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Cụm từ sốt cao:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ: <strong>have a temperature</strong> tương đương với "have a fever" (bị sốt).</p>
+                    `
+                },
+                {
+                    id: "ex4_27",
+                    q: "Not drinking enough water may cause red ________ on the face.",
+                    options: ["places", "sites", "spots", "sports"],
+                    ans: "spots",
+                    exp: `
+                        <p class="font-bold text-sky-800">Từ vựng sức khỏe da:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Thiếu nước khiến cơ thể tích tụ độc tố hình thành các nốt đỏ "red spots" hay mụn nhọt ngoài da.</p>
+                    `
+                },
+                {
+                    id: "ex4_28",
+                    q: "You should use ________ sometimes to rest your eyes.",
+                    options: ["eyelashes", "eye drops", "eyelid", "eyeliner"],
+                    ans: "eye drops",
+                    exp: `
+                        <p class="font-bold text-sky-800">Sản phẩm chăm sóc mắt:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Thuốc nhỏ mắt giúp làm dịu và cấp ẩm cho đôi mắt khi làm việc mệt mỏi: "eye drops".</p>
+                    `
+                },
+                {
+                    id: "ex4_29",
+                    q: "She doesn't feel like _________ fish and vegetables.",
+                    options: ["to eat", "eating", "eat", "ate"],
+                    ans: "eating",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Ngữ pháp Feel like:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Công thức: <strong>feel like + V-ing</strong> (thèm/muốn làm việc gì).</p>
+                    `
+                },
+                {
+                    id: "ex4_30",
+                    q: "My skin is too _________.",
+                    options: ["dry", "drier", "drying", "dryness"],
+                    ans: "dry",
+                    exp: `
+                        <p class="font-bold text-sky-800">Tính từ bổ nghĩa:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Sau hệ từ "is too" cần một tính từ nguyên thể mô tả tính chất da khô ráp: "dry".</p>
+                    `
+                }
+            ],
+            ex4_part3: [
+                {
+                    id: "ex4_31",
+                    q: "He usually ________ jogging for half an hour before breakfast.",
+                    options: ["goes", "rides", "takes", "cycles"],
+                    ans: "goes",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Cụm từ thể thao:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ đi bộ/chạy thể dục dã ngoại: <strong>go jogging</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex4_32",
+                    q: "Playing sports is very good for our ________.",
+                    options: ["chapped lips", "suncream", "acne", "health"],
+                    ans: "health",
+                    exp: `
+                        <p class="font-bold text-sky-800">Ý nghĩa logic:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Chơi thể thao rất có ích cho sức khỏe chúng ta: "good for our health".</p>
+                    `
+                },
+                {
+                    id: "ex4_33",
+                    q: "You should wear a hat and put on suncream to avoid ________.",
+                    options: ["skin", "fitness", "activity", "sunburn"],
+                    ans: "sunburn",
+                    exp: `
+                        <p class="font-bold text-sky-800">Mục đích phòng ngừa:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Đội mũ và thoa kem chống nắng giúp bảo vệ làn da, tránh khỏi tác hại của việc cháy nắng rát da: "avoid sunburn".</p>
+                    `
+                },
+                {
+                    id: "ex4_34",
+                    q: "________ is good for our eyes.",
+                    options: ["Alcohol", "Vitamin A", "Fast food", "Vitamin D"],
+                    ans: "Vitamin A",
+                    exp: `
+                        <p class="font-bold text-sky-800">Khoa học dinh dưỡng:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Vitamin A" là dưỡng chất cực kỳ thiết yếu bổ trợ võng mạc, giúp cải thiện thị lực đôi mắt.</p>
+                    `
+                },
+                {
+                    id: "ex4_35",
+                    q: "She exercises regularly to keep ________.",
+                    options: ["fit", "clean", "tidy", "unhealthy"],
+                    ans: "fit",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Cơ thể cân đối:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ quen thuộc: <strong>keep fit</strong> (giữ dáng vóc cân đối đẹp đẽ).</p>
+                    `
+                },
+                {
+                    id: "ex4_36",
+                    q: "We should ________ sweetened food and soft drinks.",
+                    options: ["affect", "avoid", "exercise", "keep fit"],
+                    ans: "avoid",
+                    exp: `
+                        <p class="font-bold text-sky-800">Lời khuyên sức khỏe:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Chúng ta nên né tránh (avoid) tiêu thụ thực phẩm có chất ngọt hóa học hay đồ uống có ga để bảo vệ cơ thể."</p>
+                    `
+                },
+                {
+                    id: "ex4_37",
+                    q: "Tofu is a product from ________.",
+                    options: ["coloured vegetables", "meat", "soybeans", "fish"],
+                    ans: "soybeans",
+                    exp: `
+                        <p class="font-bold text-sky-800">Nguồn gốc nguyên liệu:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Đậu phụ (Tofu) là sản phẩm giàu dinh dưỡng được tinh chế từ những hạt đậu nành thơm ngon: "soybeans".</p>
+                    `
+                },
+                {
+                    id: "ex4_38",
+                    q: "You shouldn’t read in ________.",
+                    options: ["bright light", "activity", "indoor", "dim light"],
+                    ans: "dim light",
+                    exp: `
+                        <p class="font-bold text-sky-800">Thói quen bảo vệ mắt:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Bạn không nên đọc sách báo trong điều kiện ánh sáng mờ ảo, yếu ớt (dim light) vì nó dễ gây hại và cận thị."</p>
+                    `
+                },
+                {
+                    id: "ex4_39",
+                    q: "________ is a skin condition.",
+                    options: ["Activity", "Acne", "Exercising", "Health"],
+                    ans: "Acne",
+                    exp: `
+                        <p class="font-bold text-sky-800">Bệnh ngoài da:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Acne" (mụn trứng cá) là một tình trạng tổn thương phổ biến trên bề mặt da mặt ở độ tuổi dậy thì.</p>
+                    `
+                },
+                {
+                    id: "ex4_40",
+                    q: "________ don't eat meat or fish.",
+                    options: ["Doctors", "Active people", "Vegetarians", "Exercising people"],
+                    ans: "Vegetarians",
+                    exp: `
+                        <p class="font-bold text-sky-800">Phân loại đối tượng:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Những người không sử dụng thực phẩm từ động vật gọi là người ăn chay: "Vegetarians".</p>
+                    `
+                },
+                {
+                    id: "ex4_41",
+                    q: "“Mai is a good student. “ The subject is: _______.",
+                    options: ["Mai", "is", "good", "student"],
+                    ans: "Mai",
+                    exp: `
+                        <p class="font-bold text-sky-800">Chủ ngữ trong câu:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Chủ ngữ (Subject) luôn đứng đầu câu để làm chủ thể thông tin, ở đây là tên người "Mai".</p>
+                    `
+                },
+                {
+                    id: "ex4_42",
+                    q: "“She has a new uniform.” The verb is: _______.",
+                    options: ["She", "has", "a", "uniform"],
+                    ans: "has",
+                    exp: `
+                        <p class="font-bold text-sky-800">Động từ trong câu:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Động từ sở hữu (Verb) duy nhất thực hiện liên kết trong câu này là "has".</p>
+                    `
+                },
+                {
+                    id: "ex4_43",
+                    q: "“She draws flowers very beautifully.” The object is: _______.",
+                    options: ["draws", "flowers", "very", "beautifully"],
+                    ans: "flowers",
+                    exp: `
+                        <p class="font-bold text-sky-800">Tân ngữ trong câu:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Tân ngữ (Object) nhận tác động vẽ của động từ "draws" chính là "flowers" (những bông hoa).</p>
+                    `
+                },
+                {
+                    id: "ex4_44",
+                    q: "“We go cycling every day.” The adverb is: _______.",
+                    options: ["We", "cycling", "every", "every day"],
+                    ans: "every day",
+                    exp: `
+                        <p class="font-bold text-sky-800">Trạng từ trong câu:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Trạng từ (Adverb) chỉ tần suất/thời gian lặp lại hoạt động của động từ là "every day" (mỗi ngày).</p>
+                    `
+                },
+                {
+                    id: "ex4_45",
+                    q: "“The Japanese often eat lots of tofu.” The subject is: _______.",
+                    options: ["The", "Japanese", "The Japanese", "lots of tofu"],
+                    ans: "The Japanese",
+                    exp: `
+                        <p class="font-bold text-sky-800">Xác định Chủ ngữ hoàn chỉnh:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Cụm từ "The Japanese" (người Nhật Bản) là một danh từ tập hợp đóng vai trò là chủ ngữ hoàn mỹ cho câu.</p>
+                    `
+                }
+            ],
+            ex5: [
+                {
+                    id: "ex5_1",
+                    q: `
+                        <div class="flex flex-col items-center">
+                            <!-- SVG Illustration for Sunburn -->
+                            <svg class="w-32 h-32 mb-2" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="30" fill="#FFC0CB" stroke="#FF4757" stroke-width="3"/>
+                                <circle cx="50" cy="15" r="8" fill="#FF4757"/>
+                                <path d="M50 15 L50 3" stroke="#FF4757" stroke-width="2"/>
+                                <circle cx="40" cy="45" r="3" fill="#2D3436"/>
+                                <circle cx="60" cy="45" r="3" fill="#2D3436"/>
+                                <rect x="35" y="48" width="10" height="6" rx="2" fill="#FF4757" opacity="0.8"/>
+                                <rect x="55" y="48" width="10" height="6" rx="2" fill="#FF4757" opacity="0.8"/>
+                                <path d="M45 60 Q50 65 55 60" stroke="#2D3436" stroke-width="3" fill="none"/>
+                            </svg>
+                            <p class="font-bold text-slate-800 text-center text-sm">Hình 1: Biểu thị làn da rát đỏ dưới mặt trời chiếu gay gắt</p>
+                        </div>
+                    `,
+                    options: ["sunburn", "dim light", "headache", "chapped lips"],
+                    ans: "sunburn",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Tại sao chọn sunburn?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Làn da ửng đỏ, có vệt cháy nắng trực diện rát bỏng dưới tác động ánh nắng cường độ mạnh minh họa cho hiện tượng cháy nắng: <strong>sunburn</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex5_2",
+                    q: `
+                        <div class="flex flex-col items-center">
+                            <!-- SVG Illustration for Cough -->
+                            <svg class="w-32 h-32 mb-2" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="30" fill="#FFEAA7" stroke="#D63031" stroke-width="3"/>
+                                <path d="M 45 45 A 2 2 0 0 1 45 41" stroke="#2D3436" stroke-width="3" fill="none"/>
+                                <path d="M 55 45 A 2 2 0 0 1 55 41" stroke="#2D3436" stroke-width="3" fill="none"/>
+                                <circle cx="50" cy="62" r="8" fill="#D63031" opacity="0.8"/>
+                                <path d="M25 70 Q 15 50 25 35" stroke="#74B9FF" stroke-width="2" fill="none" stroke-dasharray="4,4"/>
+                            </svg>
+                            <p class="font-bold text-slate-800 text-center text-sm">Hình 2: Khuôn mặt mệt mỏi, há to miệng ho ra khí lạnh</p>
+                        </div>
+                    `,
+                    options: ["fever", "toothache", "suncream", "cough"],
+                    ans: "cough",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Tại sao chọn cough?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Biểu tượng há miệng lớn, nhắm chặt mắt phát lực ho dữ dội biểu thị triệu chứng ho hắng mệt mỏi: <strong>cough</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex5_3",
+                    q: `
+                        <div class="flex flex-col items-center">
+                            <!-- SVG Illustration for Sunburn (Alternative/Obesity) -->
+                            <svg class="w-32 h-32 mb-2" viewBox="0 0 100 100">
+                                <circle cx="50" cy="50" r="40" fill="#FF7675" stroke="#2D3436" stroke-width="3"/>
+                                <circle cx="35" cy="45" r="4" fill="#FFFFFF"/>
+                                <circle cx="65" cy="45" r="4" fill="#FFFFFF"/>
+                                <path d="M35 65 Q 50 50 65 65" stroke="#FFFFFF" stroke-width="4" fill="none"/>
+                            </svg>
+                            <p class="font-bold text-slate-800 text-center text-sm">Hình 3: Làn da đỏ rực rát bỏng nhăn nhó</p>
+                        </div>
+                    `,
+                    options: ["obesity", "earache", "sunburn", "flu"],
+                    ans: "sunburn",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Tại sao chọn sunburn?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Làn da mẩn đỏ toàn thân, đau nhức vì phơi nhiễm tia UV quá mức của ánh nắng minh họa chuẩn nhất cho hiện tượng cháy nắng: <strong>sunburn</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex5_4",
+                    q: `
+                        <div class="flex flex-col items-center">
+                            <!-- SVG Illustration for Vegetables -->
+                            <svg class="w-32 h-32 mb-2" viewBox="0 0 100 100">
+                                <rect x="30" y="30" width="40" height="40" rx="10" fill="#81C784" stroke="#2E7D32" stroke-width="3"/>
+                                <circle cx="40" cy="45" r="5" fill="#E57373"/>
+                                <circle cx="60" cy="45" r="5" fill="#FFE082"/>
+                                <path d="M 35 60 Q 50 70 65 60" stroke="#2E7D32" stroke-width="3" fill="none"/>
+                            </svg>
+                            <p class="font-bold text-slate-800 text-center text-sm">Hình 4: Giỏ rau củ hữu cơ tươi ngon nhiều màu sắc dưỡng chất</p>
+                        </div>
+                    `,
+                    options: ["boating", "lip balm", "vegetables", "skin"],
+                    ans: "vegetables",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Tại sao chọn vegetables?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Biểu tượng khay thực phẩm organic bổ dưỡng với cà rốt, cải xanh đại diện hoàn hảo cho nhóm rau củ quả tốt lành: <strong>vegetables</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex5_5",
+                    q: `
+                        <div class="flex flex-col items-center">
+                            <!-- SVG Illustration for Tofu -->
+                            <svg class="w-32 h-32 mb-2" viewBox="0 0 100 100">
+                                <rect x="25" y="25" width="50" height="50" rx="6" fill="#F5F5F5" stroke="#BDBDBD" stroke-width="4"/>
+                                <line x1="25" y1="50" x2="75" y2="50" stroke="#BDBDBD" stroke-width="2"/>
+                                <line x1="50" y1="25" x2="50" y2="75" stroke="#BDBDBD" stroke-width="2"/>
+                            </svg>
+                            <p class="font-bold text-slate-800 text-center text-sm">Hình 5: Khối đậu phụ trắng mượt cắt miếng vuông vức</p>
+                        </div>
+                    `,
+                    options: ["tofu", "meat", "egg", "fish"],
+                    ans: "tofu",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Tại sao chọn tofu?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Mô tả bánh đậu phụ thanh khiết màu trắng cắt đều góc cạnh là hình ảnh đặc trưng nhất cho: <strong>tofu</strong>.</p>
+                    `
+                }
+            ],
+            ex6_7: [
+                {
+                    id: "ex6_1",
+                    q: "Choose word CLOSEST in meaning: Making models can develop your <span class='underline font-black text-[#8854C0]'>creativity</span>.",
+                    options: ["injection", "backache", "imagination", "disease"],
+                    ans: "imagination",
+                    exp: `
+                        <p class="font-bold text-sky-800">Từ đồng nghĩa (Synonym):</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Sự sáng tạo" (creativity) đồng nghĩa với "Trí tưởng tượng" (imagination) khi phát triển tư duy thủ công.</p>
+                    `
+                },
+                {
+                    id: "ex6_2",
+                    q: "Choose word CLOSEST in meaning: Gardening makes children <span class='underline font-black text-[#8854C0]'>patient</span> and responsible.",
+                    options: ["tolerant", "tired", "late", "depressed"],
+                    ans: "tolerant",
+                    exp: `
+                        <p class="font-bold text-sky-800">Từ đồng nghĩa:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Tính kiên nhẫn, điềm đạm (patient) tương đồng với sự bao dung, chịu khó rèn luyện (tolerant).</p>
+                    `
+                },
+                {
+                    id: "ex6_3",
+                    q: "Choose word CLOSEST in meaning: What is the <span class='underline font-black text-[#8854C0]'>benefit</span> of swimming?",
+                    options: ["cause", "effect", "energy", "advantage"],
+                    ans: "advantage",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Từ đồng nghĩa:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"Lợi ích" (benefit) có nghĩa tương đương với "Sự thuận lợi, điểm cộng" (advantage).</p>
+                    `
+                },
+                {
+                    id: "ex6_4",
+                    q: "Choose word CLOSEST in meaning: Do not touch or <span class='underline font-black text-[#8854C0]'>pop</span> spots, especially when your hands are dirty.",
+                    options: ["borrow", "squeeze", "cover", "ignore"],
+                    ans: "squeeze",
+                    exp: `
+                        <p class="font-bold text-sky-800">Từ đồng nghĩa hành động:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Hành động nặn mụn trứng cá "pop spots" đồng nghĩa chuẩn xác với động từ nặn, bóp "squeeze spots".</p>
+                    `
+                },
+                {
+                    id: "ex6_5",
+                    q: "Choose word CLOSEST in meaning: Acne <span class='underline font-black text-[#8854C0]'>affects</span> 70 – 80% of young people between 12 and 30.",
+                    options: ["helps", "attracts", "has an impact on", "extends"],
+                    ans: "has an impact on",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Đồng nghĩa cấu trúc:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Động từ ảnh hưởng tiêu cực lên cái gì "affects" đồng nghĩa với cụm từ: <strong>has an impact on</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex7_1",
+                    q: "Choose word OPPOSITE in meaning: Remember to <span class='underline font-black text-[#FF4757]'>wear</span> a hat and use some suncream when you go to the beach.",
+                    options: ["take off", "cover", "make", "order"],
+                    ans: "take off",
+                    exp: `
+                        <p class="font-bold text-sky-800">Từ trái nghĩa (Antonym):</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Hành động đội mũ nón lên người "wear" trái nghĩa hoàn toàn với hành động cởi ra, bỏ xuống "take off".</p>
+                    `
+                },
+                {
+                    id: "ex7_2",
+                    q: "Choose word OPPOSITE in meaning: Clean hands help <span class='underline font-black text-[#FF4757]'>prevent</span> the spread of some diseases.",
+                    options: ["extend", "promote", "cough", "advise"],
+                    ans: "promote",
+                    exp: `
+                        <p class="font-bold text-sky-800">Từ trái nghĩa:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Ngăn ngừa, ngăn chặn (prevent) trái nghĩa với việc thúc đẩy, nhân rộng sự lan truyền (promote).</p>
+                    `
+                },
+                {
+                    id: "ex7_3",
+                    q: "Choose word OPPOSITE in meaning: Don’t touch your face with <span class='underline font-black text-[#FF4757]'>dirty</span> hands.",
+                    options: ["clear", "mental", "clean", "full"],
+                    ans: "clean",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Cặp tính từ đối lập:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Bàn tay dơ bẩn (dirty) trái nghĩa hoàn toàn với bàn tay sạch sẽ bóng loáng (clean).</p>
+                    `
+                },
+                {
+                    id: "ex7_4",
+                    q: "Choose word OPPOSITE in meaning: Breakfast is very <span class='underline font-black text-[#FF4757]'>important</span>, so you shouldn’t skip it.",
+                    options: ["trivial", "necessary", "vital", "crucial"],
+                    ans: "trivial",
+                    exp: `
+                        <p class="font-bold text-sky-800">Tính từ đối lập:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Quan trọng, cốt lõi" (important) trái nghĩa với từ "Tầm thường, vô giá trị, nhỏ nhặt" (trivial).</p>
+                    `
+                },
+                {
+                    id: "ex7_5",
+                    q: "Choose word OPPOSITE in meaning: If you don’t want to <span class='underline font-black text-[#FF4757]'>gain</span> weight, you should go to the gym every day.",
+                    options: ["rise", "increase", "cure", "lose"],
+                    ans: "lose",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Từ trái nghĩa cân nặng:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Tăng cân (gain weight) có hoạt động trái ngược trực tiếp là giảm cân (lose weight).</p>
+                    `
+                }
+            ],
+            ex8_9: [
+                {
+                    id: "ex8_block",
+                    type: "gap_fill_box",
+                    q: "Hãy kéo/chọn từ trong hộp điền vào chỗ trống để hoàn tất câu học tập:",
+                    word_box: ["soybeans", "suncream", "affects", "early", "for", "tired"],
+                    questions: [
+                        { text: "1. Acne _________ about 70% of young people between 12 and 25.", key: "affects" },
+                        { text: "2. You should go to bed _________ and get enough sleep.", key: "early" },
+                        { text: "3. I get sunburn because I don't use _________.", key: "suncream" },
+                        { text: "4. We need vitamin A _________ our eyes.", key: "for" },
+                        { text: "5. Tofu is a product from _________.", key: "soybeans" },
+                        { text: "6. If your eyes are _________, you can use eyedrops.", key: "tired" }
+                    ],
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Phân tích ngữ nghĩa hoàn chỉnh:</p>
+                        <ul class="list-decimal list-inside pl-3 text-slate-700">
+                            <li>1. mụn trứng cá ảnh hưởng tiêu cực lên "affects".</li>
+                            <li>2. đi ngủ sớm "early" để đủ giấc sức khỏe.</li>
+                            <li>3. bị cháy nắng vì thiếu kem chống nắng "suncream".</li>
+                            <li>4. cần vitamin A bổ trợ "for" cho đôi mắt sáng.</li>
+                            <li>5. Đậu phụ chế biến từ hạt đậu nành thơm mát "soybeans".</li>
+                            <li>6. Đôi mắt mệt mỏi "tired" cần bổ sung nước nhỏ mắt dưỡng chất.</li>
+                        </ul>
+                    `
+                },
+                {
+                    id: "ex9_block",
+                    type: "interactive_labeler",
+                    q: "Bấm chọn từ trong câu dưới đây để gán nhãn Động từ (Verb - V) hoặc Chủ ngữ (Subject - S) chính xác:",
+                    sentences: [
+                        { id: "ex9_1", text: "Tofu has vegetable protein and vitamin B.", target_sub: "Tofu", target_verb: "has" },
+                        { id: "ex9_2", text: "Acne is not a serious disease.", target_sub: "Acne", target_verb: "is" },
+                        { id: "ex9_3", text: "You shouldn't go to bed late.", target_sub: "You", target_verb: "shouldn't go" },
+                        { id: "ex9_4", text: "We should eat more fruits and vegetables.", target_sub: "We", target_verb: "should eat" },
+                        { id: "ex9_5", text: "My brother does morning exercises every day.", target_sub: "My brother", target_verb: "does" }
+                    ],
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Giải thích cú pháp ngữ pháp từ Ms Lê Hằng:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">1. "Tofu" đóng vai trò là chủ ngữ. Động từ liên kết biểu thị sở hữu là "has".<br>2. "Acne" là chủ ngữ danh từ số ít chỉ tình trạng mụn rộp da. Động từ liên kết Tobe chia ở thể phủ định là "is not".<br>3. "You" là chủ ngữ đại từ nhân xưng. Động từ khuyết thiếu phủ định kèm động từ thường là "shouldn't go".<br>4. "We" là chủ ngữ. Động từ khuyết thiếu và động từ thường "should eat".<br>5. "My brother" là chủ ngữ chỉ ngôi số ít thân thuộc. Động từ thường chia thêm đuôi es là "does".</p>
+                    `
+                }
+            ],
+            ex10: [
+                {
+                    id: "ex10_1",
+                    q: "Determine the role of the underlined word in: I read <span class='underline font-black text-[#8854C0]'>a book</span>.",
+                    options: ["Object (O)", "Adverb (Adv)"],
+                    ans: "Object (O)",
+                    exp: `
+                        <p class="font-bold text-sky-800">Cấu trúc cú pháp:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Tớ đọc một cuốn sách."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Tại sao là Object?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"a book" (cuốn sách) là danh từ chịu tác động trực tiếp của hành động đọc "read", đóng vai trò làm tân ngữ trực tiếp (Object) bổ nghĩa cho câu.</p>
+                    `
+                },
+                {
+                    id: "ex10_2",
+                    q: "Determine the role of the underlined word in: We <span class='underline font-black text-[#8854C0]'>seldom</span> go out.",
+                    options: ["Object (O)", "Adverb (Adv)"],
+                    ans: "Adverb (Adv)",
+                    exp: `
+                        <p class="font-bold text-sky-800">Cơ chế ngữ pháp:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Chúng tớ hiếm khi đi ra ngoài chơi."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Tại sao là Adverb?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"seldom" (hiếm khi) là một phó từ chỉ tần suất (Adverb of frequency) bổ trợ mức độ thường xuyên cho động từ chính "go out".</p>
+                    `
+                },
+                {
+                    id: "ex10_3",
+                    q: "Determine the role of the underlined word in: Did they take <span class='underline font-black text-[#8854C0]'>you</span> home?",
+                    options: ["Object (O)", "Adverb (Adv)"],
+                    ans: "Object (O)",
+                    exp: `
+                        <p class="font-bold text-sky-800">Cú pháp phân tích:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Có phải họ đã chở cậu về tận nhà không?"</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Lý do chọn Object:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Đại từ nhân xưng đóng vai trò làm tân ngữ "you" đứng sau động từ chỉ hoạt động di chuyển "take" bổ sung đối tượng chịu ảnh hưởng hành động.</p>
+                    `
+                },
+                {
+                    id: "ex10_4",
+                    q: "Determine the role of the underlined word in: Please bring <span class='underline font-black text-[#8854C0]'>me the book</span>.",
+                    options: ["Object (O)", "Adverb (Adv)"],
+                    ans: "Object (O)",
+                    exp: `
+                        <p class="font-bold text-sky-800">Cấu trúc 2 Tân ngữ:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"Làm ơn mang cho tớ cuốn sách đó qua đây."</p>
+                        <p class="font-bold text-[#8854C0] mt-2">Tại sao là Object?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cấu trúc: <strong>bring S.O S.T</strong> chứa cả tân ngữ gián tiếp (me) và tân ngữ trực tiếp (the book). Cả cụm từ đều đóng vai trò là tân ngữ.</p>
+                    `
+                },
+                {
+                    id: "ex10_5",
+                    q: "Determine the role of the underlined word in: I caught <span class='underline font-black text-[#8854C0]'>a terrific headache</span>.",
+                    options: ["Object (O)", "Adverb (Adv)"],
+                    ans: "Object (O)",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Tại sao chọn Object?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"a terrific headache" (cơn đau đầu kinh hoàng) là cụm danh từ làm tân ngữ trực tiếp chịu sự tiếp nhận của động từ mắc bệnh "caught".</p>
+                    `
+                },
+                {
+                    id: "ex10_6",
+                    q: "Determine the role of the underlined word in: It was <span class='underline font-black text-[#8854C0]'>really</span> hot last night.",
+                    options: ["Object (O)", "Adverb (Adv)"],
+                    ans: "Adverb (Adv)",
+                    exp: `
+                        <p class="font-bold text-sky-800">Trạng từ bổ nghĩa:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"really" (thực sự) là một trạng từ chỉ mức độ (Adverb of degree) có nhiệm vụ nhấn mạnh độ nóng rát của tính từ "hot" đi kèm sau đó.</p>
+                    `
+                },
+                {
+                    id: "ex10_7",
+                    q: "Determine the role of the underlined word in: He <span class='underline font-black text-[#8854C0]'>never</span> makes <span class='underline font-black text-[#8854C0]'>big decisions</span>.",
+                    options: ["Adverb, Object", "Object, Adverb"],
+                    ans: "Adverb, Object",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Phân tích kép:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">1. "never" là trạng từ chỉ tần suất (Adverb) bổ nghĩa cho hành động.<br>2. "big decisions" (các quyết định lớn lao) là cụm danh từ chịu tác động của động từ "makes" tạo thành tân ngữ (Object).</p>
+                    `
+                },
+                {
+                    id: "ex10_8",
+                    q: "Determine the role of the underlined word in: Have you <span class='underline font-black text-[#8854C0]'>already</span> read <span class='underline font-black text-[#8854C0]'>the letter</span>?",
+                    options: ["Adverb, Object", "Object, Adverb"],
+                    ans: "Adverb, Object",
+                    exp: `
+                        <p class="font-bold text-sky-800">Thành phần ngữ pháp:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">1. "already" (đã rồi) là trạng từ thời gian hoàn thành (Adverb).<br>2. "the letter" (bức thư điện tử) nhận tác động đọc của động từ chính "read" tạo thành tân ngữ (Object).</p>
+                    `
+                },
+                {
+                    id: "ex10_9",
+                    q: "Determine the role of the underlined word in: She <span class='underline font-black text-[#8854C0]'>ever</span> cooks <span class='underline font-black text-[#8854C0]'>this kind of food</span>.",
+                    options: ["Adverb, Object", "Object, Adverb"],
+                    ans: "Adverb, Object",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Giải nghĩa chi tiết:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">"ever" là trạng từ bổ nghĩa mức độ hành động của con người, "this kind of food" đóng vai trò là tân ngữ nhận hành động nấu nướng trong ngày.</p>
+                    `
+                },
+                {
+                    id: "ex10_10",
+                    q: "Determine the role of the underlined word in: He doesn't <span class='underline font-black text-[#8854C0]'>normally</span> arrive until seven.",
+                    options: ["Object (O)", "Adverb (Adv)"],
+                    ans: "Adverb (Adv)",
+                    exp: `
+                        <p class="font-bold text-sky-800">Lý do chọn Adverb:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">"normally" (thông thường) là trạng từ (Adverb) diễn tả tần suất bình dị quen thuộc lặp đi lặp lại của chủ thể.</p>
+                    `
+                }
+            ],
+            ex11: [
+                {
+                    id: "ex11_block",
+                    type: "matching_game",
+                    q: "Em hãy bấm vào câu hỏi ở cột bên trái, sau đó bấm tiếp vào câu trả lời thích hợp ở cột bên phải để nối chúng lại với nhau:",
+                    left: [
+                        { id: "l1", text: "1. What is the matter with you?" },
+                        { id: "l2", text: "2. What do you have for breakfast?" },
+                        { id: "l3", text: "3. How often do you drink milk?" },
+                        { id: "l4", text: "4. How many hours do you sleep a day?" },
+                        { id: "l5", text: "5. Do you like swimming with me?" }
+                    ],
+                    right: [
+                        { id: "r1", text: "a. Every day.", matchId: "l3" },
+                        { id: "r2", text: "b. 7 to 8 hours.", matchId: "l4" },
+                        { id: "r3", text: "c. I have the flu.", matchId: "l1" },
+                        { id: "r4", text: "d. Yes, I do.", matchId: "l5" },
+                        { id: "r5", text: "e. Bread, butter and orange juice", matchId: "l2" }
+                    ],
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Bản dịch nối hoàn chỉnh cực dễ nhớ:</p>
+                        <ul class="list-disc list-inside pl-3 text-slate-700">
+                            <li>1. Có chuyện gì không ổn với bạn vậy? -> Tớ bị bệnh cúm rồi (1c).</li>
+                            <li>2. Bạn thường dùng món gì cho bữa sáng? -> Bánh mì, bơ kèm nước cam ngọt mát (2e).</li>
+                            <li>3. Bạn có thường dùng sữa không? -> Mỗi ngày luôn ấy (3a).</li>
+                            <li>4. Bạn nghỉ ngơi ngủ bao nhiêu tiếng một ngày? -> Tầm 7 tới 8 giờ hàng ngày (4b).</li>
+                            <li>5. Bạn có thích đi bơi cùng tớ không? -> Có chứ, tớ cực thích (5d).</li>
+                        </ul>
+                    `
+                }
+            ],
+            ex12_13: [
+                {
+                    id: "ex12_1",
+                    q: "Rewrite sentence using no more than 5 words: You should take some medicine. You should see a doctor.<br>🡲 You should __________________ a doctor.",
+                    options: [
+                        "take some medicine and see",
+                        "take medicine and see",
+                        "take some medicines and see",
+                        "taking some medicine and see"
+                    ],
+                    ans: "take some medicine and see",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Cơ sở cấu trúc đồng hành:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Rút gọn đồng chủ ngữ và trợ động từ: "You should". Kết hợp hai cụm động từ nguyên mẫu bằng từ liên kết "and": <strong>take some medicine and see a doctor</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex12_2",
+                    q: "Rewrite sentence using no more than 5 words: Jane feels tired. Jane feels dizzy.<br>🡲 Jane feels __________________.",
+                    options: [
+                        "tired and dizzy",
+                        "tired and feels dizzy",
+                        "very tired and dizzy",
+                        "tired, dizzy"
+                    ],
+                    ans: "tired and dizzy",
+                    exp: `
+                        <p class="font-bold text-sky-800">Sự tối giản liên kết:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Ghép hai tính từ đồng chức năng sau hệ động từ cảm giác "feels" thành "tired and dizzy" (mệt mỏi và chóng mặt).</p>
+                    `
+                },
+                {
+                    id: "ex12_3",
+                    q: "Rewrite sentence using no more than 5 words: Johnson likes boating. His brother likes boating, too.<br>🡲 Both Johnson and __________________ boating.",
+                    options: [
+                        "his brother like",
+                        "his brother likes",
+                        "his brothers like",
+                        "his brother love"
+                    ],
+                    ans: "his brother like",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Công thức Both... And...:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cấu trúc: <strong>Both A and B + V(nguyên thể số nhiều)</strong>. Do đó động từ "like" phải ở dạng nguyên mẫu không thêm s.</p>
+                    `
+                },
+                {
+                    id: "ex12_4",
+                    q: "Rewrite sentence using no more than 5 words: Diego is good at yoga. Diego is good at dancing.<br>🡲 Diego is __________________ dancing.",
+                    options: [
+                        "good at yoga and",
+                        "well at yoga and",
+                        "good in yoga and",
+                        "good at yoga with"
+                    ],
+                    ans: "good at yoga and",
+                    exp: `
+                        <p class="font-bold text-sky-800">Rút gọn liên kết:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Đồng nhất cụm tính từ "is good at", ta nối trực tiếp các danh động từ dã ngoại lại bằng "and": "good at yoga and dancing".</p>
+                    `
+                },
+                {
+                    id: "ex12_5",
+                    q: "Rewrite sentence using no more than 5 words: My mother doesn’t eat fast food. My mother doesn't drink soft drinks.<br>🡲 My mother doesn’t __________________ soft drinks.",
+                    options: [
+                        "eat fast food and drink",
+                        "eat fast food and drinks",
+                        "eating fast food and drinking",
+                        "eat fast food, drink"
+                    ],
+                    ans: "eat fast food and drink",
+                    exp: `
+                        <p class="font-bold text-sky-800">Cú pháp rút gọn phủ định:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Cả hai hành động đều đi sau trợ động từ khuyết thiếu phủ định "doesn't", do đó cả hai động từ đều phải giữ nguyên thể không chia: "eat fast food and drink".</p>
+                    `
+                },
+                {
+                    id: "ex13_1",
+                    q: "Supply the correct word form: What you eat can directly __________ your energy levels. (affection)",
+                    options: ["affect", "effects", "affective", "affecting"],
+                    ans: "affect",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Lý do biến đổi từ loại:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Sau động từ khuyết thiếu "can" ta cần một động từ nguyên thể chỉ sự tác động, ảnh hưởng trực tiếp: <strong>affect</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex13_2",
+                    q: "Supply the correct word form: Many common colds are __________ if you wash your hands often. (avoid)",
+                    options: ["avoidable", "avoided", "avoiding", "avoidance"],
+                    ans: "avoidable",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Tính từ hậu tố -able:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Sau liên động từ "are" ta cần một tính từ miêu tả đặc tính: "avoidable" (có thể phòng tránh được dễ dàng).</p>
+                    `
+                },
+                {
+                    id: "ex13_3",
+                    q: "Supply the correct word form: Eating too many __________ snacks is not good for your heart. (fat)",
+                    options: ["fatty", "fattening", "fats", "fatness"],
+                    ans: "fatty",
+                    exp: `
+                        <p class="font-bold text-sky-800">Tính từ bổ nghĩa:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Để bổ nghĩa cho danh từ đồ ăn nhẹ "snacks", ta biến đổi danh từ "fat" thành tính từ chứa nhiều dầu mỡ: <strong>fatty</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex13_4",
+                    q: "Supply the correct word form: Joining a gym is one way to improve your overall __________ gradually. (fit)",
+                    options: ["fitness", "fitter", "fitnesses", "fitted"],
+                    ans: "fitness",
+                    exp: `
+                        <p class="font-bold text-sky-800">Từ loại danh từ:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Sau tính từ sở hữu "your overall..." ta bắt buộc cần một danh từ chỉ sự cân đối, thể chất dồi dào: <strong>fitness</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex13_5",
+                    q: "Supply the correct word form: Smoking is an __________ habit that harms your lungs. (healthy)",
+                    options: ["unhealthy", "healthy", "healthily", "healthiness"],
+                    ans: "unhealthy",
+                    exp: `
+                        <p class="font-bold text-sky-800">Trái nghĩa ngữ cảnh:</p>
+                        <p class="pl-3 border-l-2 border-sky-300">Hút thuốc là thói quen xấu có hại cho phổi, do đó ta biến đổi tính từ mang ý nghĩa phủ định có hại cho sức khỏe: <strong>unhealthy</strong>.</p>
+                    `
+                },
+                {
+                    id: "ex13_6",
+                    q: "Supply the correct word form: Sitting for long periods makes you feel __________ and less energetic. (act)",
+                    options: ["inactive", "active", "action", "activity"],
+                    ans: "inactive",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Tại sao chọn inactive?</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Ngồi quá lâu một chỗ làm bạn có cảm giác uể oải, trì trệ thụ động, lười vận động: <strong>inactive</strong> (ngược nghĩa với active).</p>
+                    `
+                },
+                {
+                    id: "ex13_7",
+                    q: "Supply the correct word form: Even small changes in diet can make a __________ to your well-being. (different)",
+                    options: ["difference", "differentiation", "differently", "differ"],
+                    ans: "difference",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Cụm từ cố định:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Cụm từ: <strong>make a difference to S.O/S.T</strong> (tạo ra sự khác biệt, cải thiện tích cực cho ai/cái gì).</p>
+                    `
+                },
+                {
+                    id: "ex13_8",
+                    q: "Supply the correct word form: Lifting weights helps build __________ in your arms and legs. (strong)",
+                    options: ["strength", "strengthen", "stronger", "strongly"],
+                    ans: "strength",
+                    exp: `
+                        <p class="font-bold text-[#8854C0]">Danh từ chất lượng:</p>
+                        <p class="pl-3 border-l-2 border-emerald-300">Sau động từ xây dựng "build" ta cần một danh từ chỉ sức mạnh, sức bền bỉ dẻo dai: <strong>strength</strong>.</p>
+                    `
+                }
+            ]
+        };
+
+        const shuffledOptionsCache = {};
+        const userAnswers = {}; // { questionId: { val: "abc", isCorrect: true/false } }
+        let activeTabId = "ex3";
+
+        // Shuffle arrays helper
+        const initShuffleCache = () => {
+            Object.keys(database).forEach(exId => {
+                database[exId].forEach(q => {
+                    if (q.options) {
+                        shuffledOptionsCache[q.id] = [...q.options].sort(() => Math.random() - 0.5);
+                    }
+                });
+            });
+        };
+
+        const updateFooterScore = () => {
+            let correctCount = 0;
+            // Loop through MCQ answers
+            Object.keys(userAnswers).forEach(key => {
+                if (userAnswers[key] && userAnswers[key].isCorrect) {
+                    correctCount++;
+                }
+            });
+            const currentScore = correctCount * 10;
+            document.getElementById("footer-score-display").innerHTML = `⭐ Điểm của con: ${currentScore}`;
+        };
+
+        const renderTabs = () => {
+            const container = document.getElementById("tabs-container");
+            let html = "";
+            exercisesMeta.forEach(meta => {
+                const activeClass = meta.id === activeTabId ? "active" : "";
+                html += `
+                    <button class="tab-btn bg-white/95 border-2 border-[#E4F1FE] border-b-4 border-slate-300 py-2.5 px-1.5 rounded-2xl font-black text-[#4A5568] transition-all hover:scale-[1.03] active:scale-[0.98] active:border-b-2 text-xs sm:text-sm flex items-center justify-center text-center gap-1.5 ${activeClass}" onclick="switchTab('${meta.id}')">
+                        <i class="fa-solid fa-star text-amber-400"></i> ${meta.label}
+                    </button>
+                `;
+            });
+            container.innerHTML = html;
+        };
+
+        const switchTab = (tabId) => {
+            activeTabId = tabId;
+            renderTabs();
+            renderActiveQuiz();
+        };
+
+        const renderActiveQuiz = () => {
+            const container = document.getElementById("active-quiz-container");
+            const activeMeta = exercisesMeta.find(m => m.id === activeTabId);
+            const questions = database[activeTabId];
+            
+            let html = `
+                <div class="bg-white rounded-[28px] p-5 sm:p-6 mb-6 shadow-xl border-4 border-[#E4F1FE]">
+                    <div class="text-base sm:text-lg font-black text-[#8854C0] mb-5 pb-3 border-b-4 border-dashed border-[#E4F1FE] flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles animate-pulse"></i>
+                        <span>${activeMeta.title}</span>
+                    </div>
+            `;
+
+            questions.forEach((item, index) => {
+                // Interactive Match block
+                if (item.type === "matching_game") {
+                    html += renderMatchingGame(item);
+                    return;
+                }
+                // Interactive Labeler block
+                if (item.type === "interactive_labeler") {
+                    html += renderInteractiveLabeler(item);
+                    return;
+                }
+                // Word Box fill block
+                if (item.type === "gap_fill_box") {
+                    html += renderGapFillBox(item);
+                    return;
+                }
+
+                const state = userAnswers[item.id];
+                const isAnswered = !!state;
+
+                html += `
+                    <div class="bg-slate-50 border-2 border-slate-100 rounded-2xl p-4 sm:p-5 mb-5 last:mb-0 transition-all" id="box_${item.id}">
+                        <div class="text-sm sm:text-base font-black text-slate-800 mb-4 flex items-start gap-3 leading-relaxed">
+                            <span class="bg-[#8854C0] text-white px-2.5 py-0.5 rounded-lg text-xs font-black shadow-md whitespace-nowrap">Câu ${index + 1}</span>
+                            <div class="w-full">${item.q}</div>
+                        </div>
+                `;
+
+                html += `<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 ${isAnswered ? 'answered pointer-events-none' : ''}">`;
+                const options = shuffledOptionsCache[item.id] || item.options;
+                options.forEach(opt => {
+                    let btnClass = "bg-white border-2 border-slate-200 border-b-4 border-slate-300 text-slate-700";
+                    let iconClass = "fa-regular fa-circle text-slate-300";
+
+                    if (isAnswered) {
+                        if (opt === state.val) {
+                            if (state.isCorrect) {
+                                btnClass = "correct text-emerald-800";
+                                iconClass = "fa-solid fa-circle-check text-emerald-600";
+                            } else {
+                                btnClass = "wrong text-rose-800";
+                                iconClass = "fa-solid fa-circle-xmark text-rose-600";
+                            }
+                        } else if (opt === item.ans) {
+                            btnClass = "correct text-emerald-800";
+                            iconClass = "fa-solid fa-circle-check text-emerald-600";
+                        }
+                        btnClass += " disabled";
+                    }
+
+                    html += `
+                        <button class="gamified-btn option-btn rounded-2xl py-3.5 px-4 font-black text-xs sm:text-sm text-left flex justify-between items-center gap-3 transition-all ${btnClass}" onclick="checkMcq(this, '${opt.replace(/'/g, "\\'")}', '${item.ans.replace(/'/g, "\\'")}', '${item.id}')">
+                            <span>${opt}</span>
+                            <i class="${iconClass} text-base sm:text-lg shrink-0"></i>
+                        </button>
+                    `;
+                });
+                html += `</div>`;
+
+                // Detailed explanation box (displayed instantly after answering)
+                html += `
+                        <div class="mt-4 bg-[#F0F7FF] border-l-4 border-sky-600 rounded-xl p-4 hidden transition-all duration-300" id="exp_${item.id}">
+                            <div class="font-black text-sky-800 mb-2 text-xs sm:text-sm flex items-center gap-2">
+                                <i class="fa-solid fa-graduation-cap"></i> Giải thích từ Ms Lê Hằng:
+                            </div>
+                            <div class="text-xs sm:text-sm text-slate-700 font-bold leading-relaxed">${item.exp}</div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+
+            // Immediately show explanations for already answered questions
+            questions.forEach(item => {
+                if (userAnswers[item.id]) {
+                    const expBox = document.getElementById(`exp_${item.id}`);
+                    if (expBox) expBox.classList.remove("hidden");
+                }
+            });
+        };
+
+        const checkMcq = (element, selection, correctAnswer, id) => {
+            const parent = element.closest(".grid");
+            if (parent.classList.contains("answered")) return;
+
+            const isCorrect = selection === correctAnswer;
+            userAnswers[id] = { val: selection, isCorrect: isCorrect };
+
+            if (isCorrect) {
+                playSfx('correct');
+                createConfettiExplosion();
+            } else {
+                playSfx('wrong');
+                const qBox = element.closest("[id^='box_']");
+                qBox.classList.add("shake");
+                setTimeout(() => qBox.classList.remove("shake"), 500);
+            }
+
+            updateFooterScore();
+            renderActiveQuiz();
+        };
+
+        const renderGapFillBox = (item) => {
+            const state = userAnswers[item.id] || { answers: {} };
+            const isAnswered = Object.keys(state.answers).length === item.questions.length;
+
+            let html = `
+                <div class="bg-slate-50 border-2 border-slate-100 rounded-2xl p-4 sm:p-5 mb-5 transition-all" id="box_${item.id}">
+                    <div class="text-sm sm:text-base font-black text-[#8854C0] mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-square-poll-horizontal"></i>
+                        <span>${item.q}</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2.5 p-3.5 bg-amber-50 rounded-2xl border-2 border-amber-200 mb-4">
+                        ${item.word_box.map(w => `<span class="bg-white border-2 border-amber-300 text-amber-800 px-3 py-1.5 rounded-xl font-black text-xs sm:text-sm shadow-sm">${w}</span>`).join("")}
+                    </div>
+                    <div class="space-y-4">
+            `;
+
+            item.questions.forEach((q, idx) => {
+                const userAns = state.answers[idx] || "";
+                const isCorrect = userAns.toLowerCase().trim() === q.key.toLowerCase().trim();
+                const correctnessClass = userAns ? (isCorrect ? 'border-emerald-500 bg-emerald-50' : 'border-rose-500 bg-rose-50') : 'border-slate-300';
+
+                html += `
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 p-3.5 bg-white border border-slate-200 rounded-2xl">
+                        <span class="font-bold text-slate-700 text-sm sm:text-base">${q.text.replace("_________", `[.....]`)}</span>
+                        <div class="flex items-center gap-1.5">
+                            <input type="text" class="border-2 rounded-xl px-3 py-1.5 font-bold text-sm w-full sm:w-40 transition-all ${correctnessClass}" placeholder="Nhập đáp án..." value="${userAns}" onchange="saveGapFillValue('${item.id}', ${idx}, this.value, '${q.key}')" ${isAnswered ? 'disabled' : ''}/>
+                            ${userAns ? (isCorrect ? '<i class="fa-solid fa-circle-check text-emerald-500 text-lg"></i>' : '<i class="fa-solid fa-circle-xmark text-rose-500 text-lg"></i>') : ''}
+                        </div>
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                    <div class="mt-4 bg-[#F0F7FF] border-l-4 border-sky-600 rounded-xl p-4 ${userAnswers[item.id] ? '' : 'hidden'}" id="exp_${item.id}">
+                        <div class="font-black text-sky-800 mb-2 text-xs sm:text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap"></i> Giải thích chi tiết:
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-700 font-bold leading-relaxed">${item.exp}</div>
+                    </div>
+                </div>
+            `;
+            return html;
+        };
+
+        const saveGapFillValue = (blockId, index, value, correctKey) => {
+            if (!userAnswers[blockId]) {
+                userAnswers[blockId] = { answers: {} };
+            }
+            userAnswers[blockId].answers[index] = value;
+
+            // Evaluate correctness
+            const block = database.ex8_9.find(b => b.id === blockId);
+            let isAllCorrect = true;
+            let answeredCount = 0;
+
+            block.questions.forEach((q, idx) => {
+                const ans = userAnswers[blockId].answers[idx] || "";
+                if (ans) answeredCount++;
+                if (ans.toLowerCase().trim() !== q.key.toLowerCase().trim()) {
+                    isAllCorrect = false;
+                }
+            });
+
+            if (answeredCount === block.questions.length) {
+                userAnswers[blockId].isCorrect = isAllCorrect;
+                if (isAllCorrect) {
+                    playSfx('correct');
+                    createConfettiExplosion();
+                } else {
+                    playSfx('wrong');
+                }
+            }
+
+            updateFooterScore();
+            renderActiveQuiz();
+        };
+
+        const renderInteractiveLabeler = (item) => {
+            const state = userAnswers[item.id] || { selections: {} };
+            const isCompleted = Object.keys(state.selections).length === item.sentences.length;
+
+            let html = `
+                <div class="bg-slate-50 border-2 border-slate-100 rounded-2xl p-4 sm:p-5 mb-5 transition-all" id="box_${item.id}">
+                    <div class="text-sm sm:text-base font-black text-[#8854C0] mb-3 flex items-center gap-2">
+                        <i class="fa-solid fa-code-commit"></i>
+                        <span>${item.q}</span>
+                    </div>
+                    <div class="space-y-4">
+            `;
+
+            item.sentences.forEach((s, idx) => {
+                const userChoice = state.selections[idx] || { s: "", v: "" };
+                const correctSub = s.target_sub;
+                const correctVerb = s.target_verb;
+                const isCorrect = userChoice.s === correctSub && userChoice.v === correctVerb;
+                const answered = userChoice.s && userChoice.v;
+
+                html += `
+                    <div class="bg-white p-3.5 border border-slate-200 rounded-2xl shadow-sm">
+                        <div class="font-bold text-slate-800 text-sm sm:text-base mb-2">Câu ${idx+1}: <span class="bg-indigo-50 px-2 py-0.5 rounded text-indigo-700">${s.text}</span></div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black text-amber-800 shrink-0">Chủ ngữ:</span>
+                                <input type="text" class="border border-slate-200 rounded-lg p-1.5 text-xs font-bold w-full" placeholder="Gõ từ..." value="${userChoice.s || ''}" onchange="saveLabelValue('${item.id}', ${idx}, 's', this.value)" ${isCompleted ? 'disabled':''}/>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-black text-sky-800 shrink-0">Động từ:</span>
+                                <input type="text" class="border border-slate-200 rounded-lg p-1.5 text-xs font-bold w-full" placeholder="Gõ từ..." value="${userChoice.v || ''}" onchange="saveLabelValue('${item.id}', ${idx}, 'v', this.value)" ${isCompleted ? 'disabled':''}/>
+                            </div>
+                        </div>
+                        ${answered ? `
+                            <div class="mt-2 text-xs font-bold ${isCorrect ? 'text-emerald-600':'text-rose-500'} flex items-center gap-1.5">
+                                ${isCorrect ? '<i class="fa-solid fa-circle-check"></i> Đúng rồi!' : `<i class="fa-solid fa-circle-xmark"></i> Chưa đúng (Đáp án: S: "${correctSub}", V: "${correctVerb}")`}
+                            </div>
+                        `:''}
+                    </div>
+                `;
+            });
+
+            html += `
+                    </div>
+                    <div class="mt-4 bg-[#F0F7FF] border-l-4 border-sky-600 rounded-xl p-4 ${userAnswers[item.id] ? '' : 'hidden'}" id="exp_${item.id}">
+                        <div class="font-black text-sky-800 mb-2 text-xs sm:text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap"></i> Phân tích ngữ pháp:
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-700 font-bold leading-relaxed">${item.exp}</div>
+                    </div>
+                </div>
+            `;
+            return html;
+        };
+
+        const saveLabelValue = (blockId, sIdx, type, value) => {
+            if (!userAnswers[blockId]) {
+                userAnswers[blockId] = { selections: {} };
+            }
+            if (!userAnswers[blockId].selections[sIdx]) {
+                userAnswers[blockId].selections[sIdx] = { s: "", v: "" };
+            }
+            userAnswers[blockId].selections[sIdx][type] = value.trim();
+
+            const block = database.ex8_9.find(b => b.id === blockId);
+            let answeredAll = true;
+            let isAllCorrect = true;
+
+            block.sentences.forEach((s, idx) => {
+                const choice = userAnswers[blockId].selections[idx] || { s: "", v: "" };
+                if (!choice.s || !choice.v) {
+                    answeredAll = false;
+                }
+                if (choice.s !== s.target_sub || choice.v !== s.target_verb) {
+                    isAllCorrect = false;
+                }
+            });
+
+            if (answeredAll) {
+                userAnswers[blockId].isCorrect = isAllCorrect;
+                if (isAllCorrect) {
+                    playSfx('correct');
+                    createConfettiExplosion();
+                } else {
+                    playSfx('wrong');
+                }
+            }
+
+            updateFooterScore();
+            renderActiveQuiz();
+        };
+
+        let selectedMatchingLeft = null;
+        let selectedMatchingRight = null;
+
+        const renderMatchingGame = (item) => {
+            const state = userAnswers[item.id] || { matches: [] };
+            const isCompleted = state.matches.length === item.left.length;
+
+            let html = `
+                <div class="bg-slate-50 border-2 border-slate-100 rounded-2xl p-4 sm:p-5 mb-5 transition-all" id="box_${item.id}">
+                    <div class="text-sm sm:text-base font-black text-[#8854C0] mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-circle-nodes animate-pulse"></i>
+                        <span>${item.q}</span>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="space-y-2">
+                            <p class="text-xs font-black text-slate-500 mb-2">Cột A: Câu Hỏi</p>
+                            ${item.left.map(l => {
+                                const isMatched = state.matches.some(m => m.leftId === l.id);
+                                const isSelected = selectedMatchingLeft === l.id;
+                                const itemClass = isMatched ? 'matched' : (isSelected ? 'selected' : 'bg-white border-slate-200');
+                                return `
+                                    <div class="matching-item border-2 rounded-xl p-3.5 font-bold text-xs sm:text-sm ${itemClass}" onclick="selectMatchingElement('${item.id}', 'left', '${l.id}')">
+                                        ${l.text}
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                        <div class="space-y-2">
+                            <p class="text-xs font-black text-slate-500 mb-2">Cột B: Câu Trả Lời</p>
+                            ${item.right.map(r => {
+                                const isMatched = state.matches.some(m => m.rightId === r.id);
+                                const isSelected = selectedMatchingRight === r.id;
+                                const itemClass = isMatched ? 'matched' : (isSelected ? 'selected' : 'bg-white border-slate-200');
+                                return `
+                                    <div class="matching-item border-2 rounded-xl p-3.5 font-bold text-xs sm:text-sm ${itemClass}" onclick="selectMatchingElement('${item.id}', 'right', '${r.id}')">
+                                        ${r.text}
+                                    </div>
+                                `;
+                            }).join("")}
+                        </div>
+                    </div>
+                    <div class="mt-4 bg-[#F0F7FF] border-l-4 border-sky-600 rounded-xl p-4 ${userAnswers[item.id] ? '' : 'hidden'}" id="exp_${item.id}">
+                        <div class="font-black text-sky-800 mb-2 text-xs sm:text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-graduation-cap"></i> Phân tích nối cực chi tiết:
+                        </div>
+                        <div class="text-xs sm:text-sm text-slate-700 font-bold leading-relaxed">${item.exp}</div>
+                    </div>
+                </div>
+            `;
+            return html;
+        };
+
+        const selectMatchingElement = (blockId, side, elementId) => {
+            const block = database.ex11.find(b => b.id === blockId);
+            const state = userAnswers[blockId] || { matches: [] };
+
+            // Ignore matched items
+            if (side === 'left' && state.matches.some(m => m.leftId === elementId)) return;
+            if (side === 'right' && state.matches.some(m => m.rightId === elementId)) return;
+
+            if (side === 'left') {
+                selectedMatchingLeft = elementId;
+            } else {
+                selectedMatchingRight = elementId;
+            }
+
+            if (selectedMatchingLeft && selectedMatchingRight) {
+                // Check match
+                const matchDef = block.right.find(r => r.id === selectedMatchingRight);
+                if (matchDef && matchDef.matchId === selectedMatchingLeft) {
+                    // Correct Match
+                    playSfx('correct');
+                    if (!userAnswers[blockId]) {
+                        userAnswers[blockId] = { matches: [] };
+                    }
+                    userAnswers[blockId].matches.push({ leftId: selectedMatchingLeft, rightId: selectedMatchingRight });
+                    
+                    if (userAnswers[blockId].matches.length === block.left.length) {
+                        userAnswers[blockId].isCorrect = true;
+                        createConfettiExplosion();
+                    }
+                } else {
+                    // Wrong Match
+                    playSfx('wrong');
+                    const card = document.getElementById(`box_${blockId}`);
+                    card.classList.add("shake");
+                    setTimeout(() => card.classList.remove("shake"), 500);
+                }
+                // Reset selections
+                selectedMatchingLeft = null;
+                selectedMatchingRight = null;
+            }
+
+            updateFooterScore();
+            renderActiveQuiz();
+        };
+
+        const gradeExam = () => {
+            let correctCount = 0;
+            let totalQuestions = 0;
+
+            // ex3, ex4, ex5, ex6_7, ex10, ex12_13 are multiple choice standard keys
+            const mcqBlockKeys = ["ex3", "ex4_part1", "ex4_part2", "ex4_part3", "ex5", "ex6_7", "ex10", "ex12_13"];
+            mcqBlockKeys.forEach(key => {
+                database[key].forEach(q => {
+                    totalQuestions++;
+                    if (userAnswers[q.id] && userAnswers[q.id].isCorrect) {
+                        correctCount++;
+                    }
+                });
+            });
+
+            // Gap fill Ex 8
+            totalQuestions++; // block ex8_block
+            if (userAnswers["ex8_block"] && userAnswers["ex8_block"].isCorrect) {
+                correctCount++;
+            }
+
+            // Interactive labeler Ex 9
+            totalQuestions++; // block ex9_block
+            if (userAnswers["ex9_block"] && userAnswers["ex9_block"].isCorrect) {
+                correctCount++;
+            }
+
+            // Matching Ex 11
+            totalQuestions++; // block ex11_block
+            if (userAnswers["ex11_block"] && userAnswers["ex11_block"].isCorrect) {
+                correctCount++;
+            }
+
+            const scorePercent = (correctCount / totalQuestions) * 100;
+            const display = document.getElementById("scoreDisplay");
+            display.innerText = `${correctCount} / ${totalQuestions}`;
+
+            const feedback = document.getElementById("feedbackDisplay");
+            let message = "";
+
+            if (scorePercent < 50) {
+                message = "😢 <strong>Ms Lê Hằng nhắn nhủ:</strong><br>\"Điểm lần này chưa cao lắm, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!\"";
+            } else if (scorePercent >= 60 && scorePercent <= 80) {
+                message = "😉 <strong>Ms Lê Hằng nhắn nhủ:</strong><br>\"Con đã có tiến bộ khá ổn rồi, con cố gắng đọc kỹ giải thích đáp án và làm lại nha. Cô tin con sẽ làm tốt hơn ở lần sau!\"";
+            } else {
+                message = "🌟 <strong>Ms Lê Hằng nhắn nhủ:</strong><br>\"Làm tốt lắm, con cố gắng rinh điểm 10 tuyệt đối ở lần sau nha!\"";
+            }
+
+            feedback.innerHTML = message;
+            
+            const modal = document.getElementById("gradeModal");
+            const card = document.getElementById("modal-card");
+            modal.classList.remove("hidden");
+            modal.classList.add("flex");
+            setTimeout(() => {
+                card.classList.remove("scale-90");
+                card.classList.add("scale-100");
+            }, 50);
+
+            if (scorePercent >= 80) {
+                createConfettiExplosion();
+                setTimeout(createConfettiExplosion, 350);
+            }
+        };
+
+        const closeGradeModal = () => {
+            const modal = document.getElementById("gradeModal");
+            const card = document.getElementById("modal-card");
+            card.classList.remove("scale-100");
+            card.classList.add("scale-90");
+            
+            setTimeout(() => {
+                modal.classList.remove("flex");
+                modal.classList.add("hidden");
+                // Clear answers to let them try again
+                Object.keys(userAnswers).forEach(k => delete userAnswers[k]);
+                updateFooterScore();
+                switchTab("ex3");
+            }, 150);
+        };
+
+        window.onload = () => {
+            initShuffleCache();
+            renderTabs();
+            renderActiveQuiz();
+            updateFooterScore();
+        };
+    </script>
+</body>
+</html>
